@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Levora | Premium Slippers</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F5F0E8;--sand:#E8D5B7;--terracotta:#C4622D;--terracotta-dark:#A04E22;--brown:#5C3D2E;--dark:#1A1008;--gray:#888;--light-gray:#f9f7f4;--border:#e0d4c0;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:999;background:rgba(245,240,232,0.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:0 44px;display:flex;align-items:center;justify-content:space-between;height:70px;}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.65rem;font-weight:900;color:var(--terracotta);letter-spacing:-0.5px;cursor:pointer;}
+.nav-logo span{color:var(--brown);}
+.nav-links{display:flex;gap:4px;list-style:none;}
+.nav-links li a{text-decoration:none;color:var(--brown);font-weight:500;font-size:0.88rem;padding:8px 16px;border-radius:50px;transition:all 0.2s;display:inline-block;}
+.nav-links li a:hover{background:var(--sand);color:var(--terracotta);}
+.nav-links li a.active-link{background:var(--terracotta);color:white;}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.cart-btn{background:var(--terracotta);color:white;border:none;padding:10px 20px;border-radius:50px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.85rem;display:flex;align-items:center;gap:8px;transition:all 0.2s;}
+.cart-btn:hover{background:var(--terracotta-dark);transform:scale(1.02);}
+.cart-count{background:white;color:var(--terracotta);border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;}
+.login-nav-btn{background:transparent;border:1.5px solid var(--terracotta);color:var(--terracotta);padding:8px 18px;border-radius:50px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.83rem;transition:all 0.2s;}
+.login-nav-btn:hover{background:var(--terracotta);color:white;}
+.user-pill{background:var(--brown);color:white;padding:7px 14px;border-radius:50px;font-size:0.82rem;font-weight:600;display:flex;align-items:center;gap:8px;}
+.role-tag{padding:2px 8px;border-radius:50px;font-size:0.68rem;font-weight:700;letter-spacing:0.5px;}
+.logout-btn{background:none;border:1.5px solid rgba(255,255,255,0.35);color:rgba(255,255,255,0.8);border-radius:50px;padding:3px 10px;font-size:0.72rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;}
+.logout-btn:hover{background:rgba(255,255,255,0.15);color:white;}
+
+/* PAGES */
+.page{display:none;}.page.active{display:block;}
+
+/* HERO */
+.hero{margin-top:70px;background:linear-gradient(135deg,var(--brown) 0%,var(--terracotta) 60%,#e8855a 100%);min-height:500px;display:flex;align-items:center;padding:60px 80px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:500px;height:500px;border-radius:50%;background:rgba(255,255,255,0.05);}
+.hero::after{content:'';position:absolute;right:100px;bottom:-120px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,0.07);}
+.hero-content{z-index:1;}
+.hero-tag{display:inline-block;background:rgba(255,255,255,0.15);color:white;padding:6px 16px;border-radius:50px;font-size:0.8rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:20px;}
+.hero h1{font-family:'Playfair Display',serif;font-size:4rem;font-weight:900;color:white;line-height:1.1;margin-bottom:16px;}
+.hero p{color:rgba(255,255,255,0.82);font-size:1.1rem;max-width:420px;line-height:1.65;margin-bottom:32px;}
+.hero-cta{background:white;color:var(--terracotta);border:none;padding:14px 34px;border-radius:50px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 20px rgba(0,0,0,0.2);}
+.hero-cta:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,0.25);}
+
+/* SECTION */
+.section{padding:64px 44px;}
+.section-title{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--brown);margin-bottom:8px;}
+.section-sub{color:var(--gray);font-size:0.95rem;margin-bottom:36px;}
+.category-tabs{display:flex;gap:12px;margin-bottom:40px;flex-wrap:wrap;}
+.tab{padding:10px 28px;border-radius:50px;border:2px solid var(--border);background:white;color:var(--brown);font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.9rem;cursor:pointer;transition:all 0.2s;}
+.tab.active,.tab:hover{background:var(--terracotta);border-color:var(--terracotta);color:white;}
+
+/* PRODUCTS */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:28px;}
+.product-card{background:white;border-radius:20px;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;box-shadow:0 2px 12px rgba(92,61,46,0.08);position:relative;}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 12px 36px rgba(92,61,46,0.15);}
+.product-badge{position:absolute;top:14px;left:14px;background:var(--terracotta);color:white;padding:4px 12px;border-radius:50px;font-size:0.72rem;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;z-index:1;}
+.product-img-wrap{height:220px;overflow:hidden;background:linear-gradient(135deg,var(--cream),var(--sand));display:flex;align-items:center;justify-content:center;font-size:5rem;}
+.product-img-wrap img{width:100%;height:100%;object-fit:cover;}
+.product-info{padding:18px 20px 20px;}
+.product-cat{font-size:0.72rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--terracotta);margin-bottom:6px;}
+.product-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--dark);margin-bottom:4px;}
+.product-desc{font-size:0.82rem;color:var(--gray);margin-bottom:12px;line-height:1.5;}
+
+/* SIZE PICKER */
+.size-row{display:flex;align-items:center;gap:6px;margin-bottom:14px;flex-wrap:wrap;}
+.size-label{font-size:0.72rem;font-weight:700;color:var(--brown);letter-spacing:0.5px;text-transform:uppercase;margin-right:4px;}
+.size-btn{border:1.5px solid var(--border);background:white;color:var(--brown);border-radius:8px;padding:4px 9px;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.18s;font-family:'DM Sans',sans-serif;}
+.size-btn:hover{border-color:var(--terracotta);color:var(--terracotta);}
+.size-btn.selected{background:var(--terracotta);border-color:var(--terracotta);color:white;}
+
+.product-footer{display:flex;align-items:center;justify-content:space-between;}
+.product-price{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--brown);}
+.product-price span{font-size:0.8rem;font-weight:400;color:var(--gray);}
+.add-cart-btn{background:var(--terracotta);color:white;border:none;padding:9px 18px;border-radius:50px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.82rem;cursor:pointer;transition:all 0.2s;}
+.add-cart-btn:hover{background:var(--terracotta-dark);transform:scale(1.05);}
+.add-cart-btn.locked{background:var(--gray);}
+
+/* ABOUT */
+.about-hero{margin-top:70px;background:linear-gradient(135deg,#2c1810 0%,var(--brown) 100%);padding:80px 80px 60px;}
+.about-hero h1{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;color:white;margin-bottom:16px;}
+.about-hero p{color:rgba(255,255,255,0.78);font-size:1.1rem;max-width:520px;line-height:1.7;}
+.about-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;}
+.about-card{background:white;border-radius:20px;padding:32px 28px;box-shadow:0 2px 16px rgba(92,61,46,0.08);border:1.5px solid var(--border);}
+.about-card .icon{font-size:2.5rem;margin-bottom:16px;}
+.about-card h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--brown);margin-bottom:10px;}
+.about-card p{font-size:0.88rem;color:var(--gray);line-height:1.65;}
+.about-story{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:64px 44px;}
+.about-story-img{background:linear-gradient(135deg,var(--sand),var(--cream));border-radius:24px;height:340px;display:flex;align-items:center;justify-content:center;font-size:8rem;border:2px solid var(--border);}
+.about-story-text h2{font-family:'Playfair Display',serif;font-size:2rem;color:var(--brown);margin-bottom:18px;}
+.about-story-text p{color:var(--gray);line-height:1.75;font-size:0.95rem;margin-bottom:14px;}
+
+/* CONTACT */
+.contact-hero{margin-top:70px;background:linear-gradient(135deg,var(--terracotta) 0%,#e8855a 100%);padding:80px 80px 60px;}
+.contact-hero h1{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;color:white;margin-bottom:14px;}
+.contact-hero p{color:rgba(255,255,255,0.82);font-size:1.05rem;max-width:460px;line-height:1.7;}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:44px;padding:64px 44px;}
+.contact-info h2{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--brown);margin-bottom:28px;}
+.contact-item{display:flex;align-items:flex-start;gap:16px;margin-bottom:28px;}
+.contact-item-icon{width:44px;height:44px;background:var(--cream);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;border:1.5px solid var(--border);}
+.contact-item-text strong{display:block;font-size:0.82rem;font-weight:700;color:var(--brown);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:4px;}
+.contact-item-text span{font-size:0.9rem;color:var(--gray);}
+.contact-form-box{background:white;border-radius:24px;padding:36px;box-shadow:0 4px 24px rgba(92,61,46,0.08);border:1.5px solid var(--border);}
+.contact-form-box h3{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--brown);margin-bottom:22px;}
+.contact-submit{width:100%;padding:14px;background:var(--terracotta);color:white;border:none;border-radius:14px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:all 0.2s;margin-top:4px;}
+.contact-submit:hover{background:var(--terracotta-dark);}
+
+/* OVERLAYS & MODALS */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.52);z-index:2000;backdrop-filter:blur(4px);}
+.overlay.show{display:flex;align-items:center;justify-content:center;}
+.modal{background:white;border-radius:24px;width:92%;max-width:520px;max-height:94vh;overflow-y:auto;padding:40px;position:relative;animation:slideUp 0.3s ease;}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.modal-close{position:absolute;top:16px;right:20px;background:var(--cream);border:none;width:36px;height:36px;border-radius:50%;font-size:1.2rem;cursor:pointer;color:var(--brown);display:flex;align-items:center;justify-content:center;transition:background 0.2s;}
+.modal-close:hover{background:var(--sand);}
+.modal h2{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--brown);margin-bottom:6px;}
+.modal-sub{color:var(--gray);font-size:0.88rem;margin-bottom:22px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-group{margin-bottom:14px;}
+.form-group label{display:block;font-size:0.8rem;font-weight:600;color:var(--brown);margin-bottom:5px;}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--dark);background:var(--light-gray);outline:none;transition:border-color 0.2s;resize:vertical;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--terracotta);background:white;}
+
+/* AUTH MODAL */
+.auth-modal{max-width:430px;}
+.auth-tab-row{display:flex;border-radius:14px;overflow:hidden;border:1.5px solid var(--border);margin-bottom:22px;}
+.auth-tab{flex:1;padding:11px;text-align:center;background:var(--light-gray);border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.88rem;color:var(--gray);transition:all 0.2s;}
+.auth-tab.active{background:var(--terracotta);color:white;}
+.auth-section{display:none;}.auth-section.show{display:block;}
+.auth-submit{width:100%;padding:14px;background:var(--brown);color:white;border:none;border-radius:14px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:all 0.2s;margin-top:4px;}
+.auth-submit:hover{background:var(--dark);}
+.auth-error{color:#c00;font-size:0.82rem;margin-top:10px;display:none;background:#fee;border-radius:10px;padding:10px 14px;}
+.auth-error.show{display:block;}
+.auth-success{color:#2e7d32;font-size:0.82rem;margin-top:10px;display:none;background:#e8f5e9;border-radius:10px;padding:10px 14px;border:1px solid #a5d6a7;}
+.auth-success.show{display:block;}
+
+/* SOCIAL LOGIN */
+.social-divider{display:flex;align-items:center;gap:12px;margin:18px 0 14px;}
+.social-divider::before,.social-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.social-divider span{font-size:0.78rem;color:var(--gray);white-space:nowrap;}
+.social-btns{display:flex;gap:10px;margin-bottom:18px;}
+.social-btn{flex:1;padding:11px;border-radius:12px;border:1.5px solid var(--border);background:white;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.85rem;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.2s;}
+.social-btn:hover{background:var(--light-gray);border-color:var(--sand);}
+.social-btn.google{color:#4285f4;}
+.social-btn.facebook{color:#1877f2;}
+.admin-hint{background:#fff8f0;border:1.5px solid #f5c996;border-radius:12px;padding:11px 14px;margin-bottom:16px;font-size:0.78rem;color:#7a4a1a;line-height:1.6;}
+.admin-hint strong{color:var(--terracotta);}
+
+/* CART MODAL */
+.cart-modal{max-width:560px;}
+.cart-step{display:none;}.cart-step.show{display:block;}
+.cart-items-list{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.cart-item-card{display:flex;align-items:center;gap:12px;background:var(--light-gray);border-radius:14px;padding:12px 14px;border:1.5px solid var(--border);}
+.cart-item-emoji{font-size:2rem;flex-shrink:0;}
+.cart-item-info{flex:1;}
+.cart-item-title{font-weight:700;font-size:0.9rem;color:var(--dark);}
+.cart-item-meta{font-size:0.75rem;color:var(--gray);margin-top:2px;}
+.cart-item-price-col{font-family:'Playfair Display',serif;font-weight:700;color:var(--terracotta);font-size:1rem;text-align:right;}
+.cart-qty-row{display:flex;align-items:center;gap:8px;margin-top:6px;}
+.qty-btn{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--border);background:white;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;font-weight:700;color:var(--brown);}
+.qty-btn:hover{background:var(--terracotta);color:white;border-color:var(--terracotta);}
+.qty-num{font-weight:700;font-size:0.9rem;min-width:20px;text-align:center;}
+.remove-btn{margin-left:auto;background:#fee;color:#c00;border:1.5px solid #fcc;border-radius:50px;padding:4px 12px;font-size:0.75rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;}
+.remove-btn:hover{background:#fcc;}
+.cart-total-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:2px solid var(--border);margin-top:4px;}
+.cart-total-label{font-weight:700;font-size:1rem;color:var(--brown);}
+.cart-total-amount{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--terracotta);}
+.empty-cart{text-align:center;padding:30px 0;color:var(--gray);}
+.place-order-btn{width:100%;padding:15px;background:var(--terracotta);color:white;border:none;border-radius:14px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:all 0.2s;margin-top:8px;}
+.place-order-btn:hover{background:var(--terracotta-dark);}
+
+/* ORDER CONFIRM */
+.order-confirm-summary{background:var(--light-gray);border-radius:16px;padding:16px;margin-bottom:18px;border:1.5px solid var(--border);}
+.confirm-item-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:0.87rem;}
+.confirm-item-row:last-child{border-bottom:none;}
+.confirm-total{display:flex;justify-content:space-between;font-weight:700;font-size:1rem;padding-top:10px;color:var(--brown);}
+.delivery-summary{background:#f0f7ff;border:1.5px solid #b3d4f5;border-radius:14px;padding:14px 16px;margin-bottom:18px;font-size:0.85rem;line-height:2;}
+.delivery-summary strong{color:var(--brown);}
+.wa-btn{width:100%;padding:16px;background:#25D366;color:white;border:none;border-radius:14px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:1.05rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all 0.2s;}
+.wa-btn:hover{background:#1ebe5d;transform:scale(1.01);}
+.wa-btn svg{width:22px;height:22px;fill:white;}
+.back-btn{width:100%;padding:12px;background:transparent;border:1.5px solid var(--border);color:var(--brown);border-radius:14px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.9rem;cursor:pointer;margin-top:10px;transition:all 0.2s;}
+.back-btn:hover{background:var(--sand);}
+
+/* ADMIN */
+.admin-panel{display:none;position:fixed;inset:0;background:rgba(26,16,8,0.65);z-index:3000;backdrop-filter:blur(6px);}
+.admin-panel.show{display:flex;align-items:center;justify-content:center;}
+.admin-box{background:white;border-radius:28px;width:94%;max-width:820px;max-height:92vh;overflow-y:auto;padding:44px;animation:slideUp 0.3s ease;}
+.admin-box h2{font-family:'Playfair Display',serif;font-size:2rem;color:var(--brown);margin-bottom:4px;}
+.admin-tabs{display:flex;gap:8px;margin:20px 0;flex-wrap:wrap;}
+.admin-tab{padding:8px 20px;border-radius:50px;border:2px solid var(--border);background:white;color:var(--brown);font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.83rem;cursor:pointer;transition:all 0.2s;}
+.admin-tab.active{background:var(--brown);border-color:var(--brown);color:white;}
+.admin-section{display:none;}.admin-section.show{display:block;}
+.product-list{display:flex;flex-direction:column;gap:12px;}
+.product-list-item{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;background:var(--light-gray);border:1.5px solid var(--border);}
+.p-emoji{font-size:2.2rem;}
+.pli-info{flex:1;}
+.pli-name{font-weight:700;color:var(--dark);font-size:0.95rem;}
+.pli-meta{font-size:0.78rem;color:var(--gray);margin-top:2px;}
+.pli-price{font-family:'Playfair Display',serif;font-weight:700;color:var(--terracotta);font-size:1.05rem;}
+.btn-del{background:#fee;color:#c00;border:1.5px solid #fcc;padding:6px 14px;border-radius:50px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.78rem;cursor:pointer;transition:all 0.2s;}
+.btn-del:hover{background:#fcc;}
+.add-product-form{background:var(--light-gray);border-radius:20px;padding:28px;}
+.add-product-form h3{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--brown);margin-bottom:20px;}
+.submit-btn{background:var(--terracotta);color:white;border:none;padding:12px 32px;border-radius:50px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;transition:all 0.2s;margin-top:8px;}
+.submit-btn:hover{background:var(--terracotta-dark);}
+.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px;}
+.stat-card{background:linear-gradient(135deg,var(--brown),var(--terracotta));border-radius:16px;padding:20px;color:white;text-align:center;}
+.stat-card .stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;}
+.stat-card .stat-label{font-size:0.78rem;opacity:0.8;margin-top:4px;}
+.users-table{width:100%;border-collapse:collapse;}
+.users-table th{text-align:left;font-size:0.76rem;font-weight:700;color:var(--brown);letter-spacing:0.5px;text-transform:uppercase;padding:10px 12px;border-bottom:2px solid var(--border);}
+.users-table td{padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.86rem;}
+.users-table tr:last-child td{border-bottom:none;}
+.role-pill-t{display:inline-block;padding:3px 10px;border-radius:50px;font-size:0.7rem;font-weight:700;}
+.role-pill-t.admin{background:#fff0ea;color:var(--terracotta);border:1px solid #f5b896;}
+.role-pill-t.user{background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7;}
+
+/* TOAST */
+.toast{position:fixed;bottom:30px;right:30px;background:var(--brown);color:white;padding:14px 24px;border-radius:14px;font-weight:600;font-size:0.9rem;opacity:0;transform:translateY(10px);transition:all 0.3s;z-index:9999;pointer-events:none;}
+.toast.show{opacity:1;transform:translateY(0);}
+
+footer{background:var(--brown);color:rgba(255,255,255,0.6);text-align:center;padding:28px 44px;font-size:0.85rem;}
+footer span{color:var(--sand);font-weight:600;}
+
+@media(max-width:768px){
+  .hero{padding:40px 24px;}.hero h1{font-size:2.6rem;}
+  .section{padding:40px 20px;}nav{padding:0 16px;}
+  .nav-links{display:none;}.form-row{grid-template-columns:1fr;}
+  .modal{padding:24px 16px;}.admin-box{padding:22px 16px;}
+  .about-story,.contact-grid{grid-template-columns:1fr;}
+  .about-hero,.contact-hero{padding:50px 24px 40px;}
+  .admin-stats{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">Levora<span>Slippers</span></div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home');return false;" id="nav-home" class="active-link">Home</a></li>
+    <li><a href="#" onclick="showPage('about');return false;" id="nav-about">About</a></li>
+    <li><a href="#" onclick="showPage('contact');return false;" id="nav-contact">Contact Us</a></li>
+  </ul>
+  <div class="nav-right" id="navRight">
+    <button class="login-nav-btn" onclick="openAuth('login')">🔐 Login</button>
+  </div>
+</nav>
+
+<!-- ══ HOME ══ -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">✦ New Collection 2026</div>
+      <h1>Walk Like<br>a King.</h1>
+      <p>Handcrafted slippers for every step of your day — from morning routines to evening walks.</p>
+      <button class="hero-cta" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop Now →</button>
+    </div>
+  </section>
+  <section class="section" id="shop">
+    <h2 class="section-title">Our Collection</h2>
+    <p class="section-sub">Premium quality, everyday comfort</p>
+    <div class="category-tabs">
+      <button class="tab active" onclick="filterCat('all',this)">All</button>
+      <button class="tab" onclick="filterCat('men',this)">Men</button>
+      <button class="tab" onclick="filterCat('women',this)">Women</button>
+      <button class="tab" onclick="filterCat('children',this)">Children</button>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+  <footer><p>© 2026 <span>Levora Slippers</span> — Premium Slippers Sri Lanka. All rights reserved.</p></footer>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<div class="page" id="page-about">
+  <div class="about-hero"><h1>About Levora</h1><p>Born in Sri Lanka, crafted for the world. We believe comfort starts at your feet — and every step deserves quality you can feel.</p></div>
+  <section class="section">
+    <div class="about-cards">
+      <div class="about-card"><div class="icon">🏆</div><h3>Premium Quality</h3><p>Every slipper is crafted from the finest materials — durable rubber soles, memory foam insoles, and breathable upper fabrics built to last.</p></div>
+      <div class="about-card"><div class="icon">🌿</div><h3>Eco-Friendly</h3><p>Sustainable materials and eco-conscious production methods to minimize our footprint — one slipper at a time.</p></div>
+      <div class="about-card"><div class="icon">🚚</div><h3>Island-Wide Delivery</h3><p>Fast delivery across all 9 provinces of Sri Lanka. Order today, receive in 2–4 business days.</p></div>
+      <div class="about-card"><div class="icon">💛</div><h3>Made With Love</h3><p>Founded in 2020, every design is inspired by the warmth and culture of Sri Lanka.</p></div>
+    </div>
+  </section>
+  <div class="about-story">
+    <div class="about-story-img">🥿</div>
+    <div class="about-story-text">
+      <h2>Our Story</h2>
+      <p>Levora started as a small workshop in Negombo, Sri Lanka, with a simple mission: to create slippers that feel as good as they look.</p>
+      <p>Today, we serve thousands of happy customers across the island, offering collections for men, women, and children.</p>
+      <p>We don't just make slippers. We create moments of comfort — at home, at the beach, on the road.</p>
+    </div>
+  </div>
+  <footer><p>© 2026 <span>Levora Slippers</span> — Premium Slippers Sri Lanka. All rights reserved.</p></footer>
+</div>
+
+<!-- ══ CONTACT ══ -->
+<div class="page" id="page-contact">
+  <div class="contact-hero"><h1>Get in Touch</h1><p>Have a question, a bulk order inquiry, or just want to say hello?</p></div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h2>Contact Details</h2>
+      <div class="contact-item"><div class="contact-item-icon">📍</div><div class="contact-item-text"><strong>Address</strong><span>Second Step,Udugalakanda,Delmella,Bulathsinhala</span></div></div>
+      <div class="contact-item"><div class="contact-item-icon">📞</div><div class="contact-item-text"><strong>Phone</strong><span>+94 70 376 83 18</span></div></div>
+      <div class="contact-item"><div class="contact-item-icon">💬</div><div class="contact-item-text"><strong>WhatsApp</strong><span>+94 70 346 67 81</span></div></div>
+      <div class="contact-item"><div class="contact-item-icon">✉️</div><div class="contact-item-text"><strong>Email</strong><span>hello@levoraslippers.lk</span></div></div>
+      <div class="contact-item"><div class="contact-item-icon">🕐</div><div class="contact-item-text"><strong>Business Hours</strong><span>Mon–Sat: 9:00 AM – 6:00 PM &nbsp;|&nbsp; Sunday: Closed</span></div></div>
+    </div>
+    <div class="contact-form-box">
+      <h3>Send a Message</h3>
+      <div class="form-row">
+        <div class="form-group"><label>Your Name</label><input type="text" placeholder="Kamal Perera"></div>
+        <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" placeholder="07* *** ***8"></div>
+      </div>
+      <div class="form-group"><label>Email</label><input type="email" placeholder="example@email.com"></div>
+      <div class="form-group"><label>Subject</label><input type="text" placeholder="Order inquiry / Feedback"></div>
+      <div class="form-group"><label>Message</label><textarea rows="4" placeholder="Write your message here..."></textarea></div>
+      <button class="contact-submit" onclick="saveContactMessage()">>Send Message ✓</button>
+    </div>
+  </div>
+  <footer><p>© 2026 <span>Levora Slippers</span> — Premium Slippers Sri Lanka. All rights reserved.</p></footer>
+</div>
+
+<!-- ══ AUTH MODAL ══ -->
+<div class="overlay" id="authOverlay" onclick="closeAuthOut(event)">
+  <div class="modal auth-modal">
+    <button class="modal-close" onclick="closeAuth()">✕</button>
+    <h2>Welcome to Levora</h2>
+    <p class="modal-sub">Sign in or create your account</p>
+
+    <div class="auth-tab-row">
+      <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">🔐 Login</button>
+      <button class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">📝 Register</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="auth-section show" id="sectionLogin">
+      <div class="admin-hint">🔑 <strong>Admin:</strong> admin / admin123 &nbsp;|&nbsp; 🛍️ <strong>User:</strong> Register or use registered account</div>
+      <div class="social-btns">
+        <button class="social-btn google" onclick="socialLogin('Google')">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          Continue with Google
+        </button>
+        <button class="social-btn facebook" onclick="socialLogin('Facebook')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Continue with Facebook
+        </button>
+      </div>
+      <div class="social-divider"><span>or sign in with username</span></div>
+      <div class="form-group"><label>Username</label><input type="text" id="loginUser" placeholder="your username" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <button class="auth-submit" onclick="doLogin()">Sign In →</button>
+      <div class="auth-error" id="loginError"></div>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="auth-section" id="sectionRegister">
+      <div class="social-btns">
+        <button class="social-btn google" onclick="socialLogin('Google')">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          Sign up with Google
+        </button>
+        <button class="social-btn facebook" onclick="socialLogin('Facebook')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Sign up with Facebook
+        </button>
+      </div>
+      <div class="social-divider"><span>or fill the form</span></div>
+      <div class="form-row">
+        <div class="form-group"><label>First Name *</label><input type="text" id="regFirst" placeholder="Kamal"></div>
+        <div class="form-group"><label>Last Name *</label><input type="text" id="regLast" placeholder="Perera"></div>
+      </div>
+      <div class="form-group"><label>Username *</label><input type="text" id="regUser" placeholder="kamal123"></div>
+      <div class="form-group"><label>Email *</label><input type="email" id="regEmail" placeholder="kamal@email.com"></div>
+      <div class="form-group"><label>Phone</label><input type="tel" id="regPhone" placeholder="071 234 5678"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Password *</label><input type="password" id="regPass" placeholder="min 6 characters"></div>
+        <div class="form-group"><label>Confirm *</label><input type="password" id="regPass2" placeholder="repeat"></div>
+      </div>
+      <button class="auth-submit" onclick="doRegister()">Create Account →</button>
+      <div class="auth-error" id="regError"></div>
+      <div class="auth-success" id="regSuccess"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CART MODAL ══ -->
+<div class="overlay" id="cartOverlay" onclick="closeCartOut(event)">
+  <div class="modal cart-modal">
+    <button class="modal-close" onclick="closeCart()">✕</button>
+
+    <!-- STEP 1: Cart Items -->
+    <div class="cart-step show" id="cartStep1">
+      <h2>🛒 Your Cart</h2>
+      <p class="modal-sub">Review your items before checkout</p>
+      <div id="cartItemsWrap"></div>
+      <button class="place-order-btn" onclick="goToDelivery()" id="placeOrderBtn">Proceed to Checkout →</button>
+    </div>
+
+    <!-- STEP 2: Delivery Details -->
+    <div class="cart-step" id="cartStep2">
+      <h2>📦 Delivery Details</h2>
+      <p class="modal-sub">Where should we send your slippers?</p>
+      <div class="form-row">
+        <div class="form-group"><label>Full Name *</label><input type="text" id="custName" placeholder="Kamal Perera"></div>
+        <div class="form-group"><label>Phone Number *</label><input type="tel" id="custPhone" placeholder="071 234 5678"></div>
+      </div>
+      <div class="form-group"><label>Address *</label><input type="text" id="custAddress" placeholder="No 12, Main Street"></div>
+      <div class="form-row">
+        <div class="form-group"><label>City *</label><input type="text" id="custCity" placeholder="Colombo"></div>
+        <div class="form-group"><label>Postal Code *</label><input type="text" id="custPostal" placeholder="10100"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Province *</label>
+          <select id="custProvince">
+            <option value="">Select Province</option>
+            <option>Western Province</option><option>Central Province</option>
+            <option>Southern Province</option><option>Northern Province</option>
+            <option>Eastern Province</option><option>North Western Province</option>
+            <option>North Central Province</option><option>Uva Province</option>
+            <option>Sabaragamuwa Province</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Age *</label><input type="number" id="custAge" placeholder="25" min="1" max="120"></div>
+      </div>
+      <button class="place-order-btn" onclick="goToConfirm()">Review Order →</button>
+      <button class="back-btn" onclick="goToStep(1)">← Back to Cart</button>
+    </div>
+
+    <!-- STEP 3: Confirm & WhatsApp -->
+    <div class="cart-step" id="cartStep3">
+      <h2>✅ Confirm Order</h2>
+      <p class="modal-sub">Please review your order before sending</p>
+      <div class="order-confirm-summary" id="confirmOrderSummary"></div>
+      <div class="delivery-summary" id="confirmDeliverySummary"></div>
+      <button class="wa-btn" onclick="sendWhatsApp()">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.476 2 2 6.477 2 12c0 1.89.52 3.654 1.429 5.162L2 22l4.987-1.392A9.964 9.964 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" fill-rule="evenodd"/></svg>
+        Buy Now via WhatsApp
+      </button>
+      <button class="back-btn" onclick="goToStep(2)">← Edit Delivery Details</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ ADMIN PANEL ══ -->
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-box">
+    <button class="modal-close" onclick="closeAdmin()" style="position:relative;top:auto;right:auto;float:right;">✕</button>
+    <h2>⚙ Admin Panel</h2>
+    <p style="color:var(--gray);font-size:0.85rem;">Manage your Levora Slippers inventory</p>
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchAdminTab('Dashboard',this)">📊 Dashboard</button>
+      <button class="admin-tab" onclick="switchAdminTab('List',this)">📦 Products</button>
+      <button class="admin-tab" onclick="switchAdminTab('Add',this)">➕ Add Product</button>
+      <button class="admin-tab" onclick="switchAdminTab('Users',this)">👥 Users</button>
+      <button class="admin-tab" onclick="switchAdminTab('Settings',this)">📱 WhatsApp</button>
+    </div>
+    <div class="admin-section show" id="adminDashboard">
+      <div class="admin-stats" id="adminStats"></div>
+      <p style="color:var(--gray);font-size:0.88rem;margin-bottom:16px;">Recently Added</p>
+      <div class="product-list" id="adminDashList"></div>
+    </div>
+    <div class="admin-section" id="adminList">
+      <div class="product-list" id="adminProductList"></div>
+    </div>
+    <div class="admin-section" id="adminAdd">
+      <div class="add-product-form">
+        <h3>Add New Slipper</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Product Name *</label><input type="text" id="newName" placeholder="Classic Comfort"></div>
+          <div class="form-group"><label>Category *</label><select id="newCat"><option value="men">Men</option><option value="women">Women</option><option value="children">Children</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Price (LKR) *</label><input type="number" id="newPrice" placeholder="1500"></div>
+          <div class="form-group"><label>Badge</label><input type="text" id="newBadge" placeholder="New / Sale / Hot"></div>
+        </div>
+        <div class="form-group"><label>Description</label><input type="text" id="newDesc" placeholder="Soft foam insole, durable rubber sole"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Emoji Icon</label><input type="text" id="newEmoji" placeholder="👡" maxlength="2"></div>
+          <div class="form-group"><label>Image URL (optional)</label><input type="url" id="newImg" placeholder="https://..."></div>
+        </div>
+        <button class="submit-btn" onclick="addProduct()">Add Product ✓</button>
+      </div>
+    </div>
+    <div class="admin-section" id="adminUsers">
+      <div id="usersTableWrap"></div>
+    </div>
+    <div class="admin-section" id="adminSettings">
+      <div class="add-product-form">
+        <h3>📱 WhatsApp Order Settings</h3>
+        <p style="color:var(--gray);font-size:0.85rem;margin-bottom:20px;">All customer orders will be sent to this WhatsApp number.</p>
+        <div class="form-group"><label>WhatsApp Number (with country code)</label><input type="text" id="waNumberInput" placeholder="+94771234567"></div>
+        <button class="submit-btn" onclick="saveWaNumber()">Save Number ✓</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════
+// DATABASE (localStorage)
+// ══════════════════════════════════
+const DB = {
+  getUsers()     { return JSON.parse(localStorage.getItem('levora_users')||'[]'); },
+  saveUsers(u)   { localStorage.setItem('levora_users',JSON.stringify(u)); },
+  getProducts()  { return JSON.parse(localStorage.getItem('levora_products')||'null'); },
+  saveProducts(p){ localStorage.setItem('levora_products',JSON.stringify(p)); },
+  getWA()        { return localStorage.getItem('levora_wa')||'+94771234567'; },
+  saveWA(n)      { localStorage.setItem('levora_wa',n); },
+  findUser(u)    { return this.getUsers().find(x=>x.username.toLowerCase()===u.toLowerCase()); },
+  userExists(u,e){ return this.getUsers().find(x=>x.username.toLowerCase()===u.toLowerCase()||x.email.toLowerCase()===e.toLowerCase()); },
+  createUser(d)  {
+    const users=this.getUsers();
+    const usr={id:Date.now(),firstName:d.firstName,lastName:d.lastName,username:d.username,email:d.email,phone:d.phone||'',password:d.password,role:'user',via:d.via||'form',createdAt:new Date().toLocaleDateString('en-GB')};
+    users.push(usr); this.saveUsers(users); return usr;
+  }
+};
+
+// Seed admin
+(function(){
+  const u=DB.getUsers();
+  if(!u.find(x=>x.username==='admin')){
+    u.unshift({id:1,firstName:'Admin',lastName:'Levora',username:'admin',email:'admin@levoraslippers.lk',phone:'+94771234567',password:'admin123',role:'admin',via:'system',createdAt:'01/01/2026'});
+    DB.saveUsers(u);
+  }
+})();
+
+// ══════════════════════════════════
+// STATE
+// ══════════════════════════════════
+const SIZES = ['3','4','5','6','7','8','9','10','11'];
+let products = DB.getProducts() || [
+  {id:1,name:'Classic Foam Slipper',cat:'men',    price:1200,desc:'Ultra-soft foam, anti-slip base',        emoji:'🥿',badge:'Best Seller',img:'../main/images/COMING SOON(1).jpg'},
+  {id:2,name:'Sport Slide',         cat:'men',    price:1800,desc:'Breathable mesh strap, cushioned sole',  emoji:'👟',badge:'New',img:''},
+  {id:3,name:'Velvet Grace',        cat:'women',  price:1500,desc:'Velvet upper, memory foam insole',       emoji:'👡',badge:'',  img:''},
+  {id:4,name:'Floral Comfort',      cat:'women',  price:1350,desc:'Floral print, padded arch support',      emoji:'🌸',badge:'Hot',img:''},
+  {id:5,name:'Mini Bounce',         cat:'children',price:950,desc:'Lightweight, durable rubber toe cap',    emoji:'🎀',badge:'',  img:''},
+  {id:6,name:'Dino Steps',          cat:'children',price:1100,desc:'Fun dino print, easy velcro strap',     emoji:'🦕',badge:'New',img:''},
+];
+if(!DB.getProducts()) DB.saveProducts(products);
+
+// selectedSizes[productId] = 'M' etc
+const selectedSizes = {};
+let cart = []; // {id, name, emoji, price, cat, desc, size, qty}
+let waNumber = DB.getWA();
+let nextId = Math.max(...products.map(p=>p.id),0)+1;
+let currentFilter = 'all';
+let currentUser = null;
+let pendingCartOpen = false;
+
+// ══════════════════════════════════
+// PAGE
+// ══════════════════════════════════
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active-link'));
+  const el=document.getElementById('nav-'+name);
+  if(el)el.classList.add('active-link');
+  window.scrollTo(0,0);
+}
+
+// ══════════════════════════════════
+// AUTH
+// ══════════════════════════════════
+function openAuth(tab='login'){
+  clearAuthForms();
+  switchAuthTab(tab);
+  document.getElementById('authOverlay').classList.add('show');
+  setTimeout(()=>{
+    const f=tab==='login'?document.getElementById('loginUser'):document.getElementById('regFirst');
+    if(f)f.focus();
+  },200);
+}
+function closeAuth(){ document.getElementById('authOverlay').classList.remove('show'); }
+function closeAuthOut(e){ if(e.target===document.getElementById('authOverlay'))closeAuth(); }
+function switchAuthTab(tab){
+  document.getElementById('tabLogin').classList.toggle('active',tab==='login');
+  document.getElementById('tabRegister').classList.toggle('active',tab==='register');
+  document.getElementById('sectionLogin').classList.toggle('show',tab==='login');
+  document.getElementById('sectionRegister').classList.toggle('show',tab==='register');
+  hideAuthErr();
+}
+function clearAuthForms(){
+  ['loginUser','loginPass','regFirst','regLast','regUser','regEmail','regPhone','regPass','regPass2'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  hideAuthErr();
+}
+function hideAuthErr(){
+  ['loginError','regError','regSuccess'].forEach(id=>{const el=document.getElementById(id);if(el){el.classList.remove('show');el.textContent='';}});
+}
+function authErr(id,msg){ const el=document.getElementById(id); el.textContent=msg; el.classList.add('show'); }
+function authOk(id,msg){ const el=document.getElementById(id); el.textContent=msg; el.classList.add('show'); }
+
+function doLogin(){
+  const u=document.getElementById('loginUser').value.trim();
+  const p=document.getElementById('loginPass').value;
+  if(!u||!p){ authErr('loginError','Please enter username and password.'); return; }
+  const acc=DB.findUser(u);
+  if(!acc||acc.password!==p){ authErr('loginError','❌ Invalid username or password.'); document.getElementById('loginPass').value=''; return; }
+  loginSuccess(acc);
+}
+
+function socialLogin(provider){
+  // Simulated social login — creates/finds a demo account
+  const mockName = provider==='Google'?'Google User':'Facebook User';
+  const mockUser = provider==='Google'?'google_user':'fb_user';
+  const mockEmail = provider==='Google'?'google@gmail.com':'user@facebook.com';
+  let acc = DB.findUser(mockUser);
+  if(!acc){
+    acc = DB.createUser({firstName:mockName,lastName:'',username:mockUser,email:mockEmail,phone:'',password:'_social_',via:provider});
+  }
+  showToast(`Signed in with ${provider}! ✓`);
+  loginSuccess(acc);
+}
+
+function loginSuccess(acc){
+  currentUser=acc;
+  closeAuth();
+  updateNavForUser();
+  showToast(`Welcome, ${acc.firstName}! 👋`);
+  if(acc.role==='admin') setTimeout(openAdmin,400);
+  else if(pendingCartOpen){ pendingCartOpen=false; setTimeout(openCart,300); }
+  else renderProducts(currentFilter);
+}
+
+function doRegister(){
+  const firstName=document.getElementById('regFirst').value.trim();
+  const lastName=document.getElementById('regLast').value.trim();
+  const username=document.getElementById('regUser').value.trim();
+  const email=document.getElementById('regEmail').value.trim();
+  const phone=document.getElementById('regPhone').value.trim();
+  const password=document.getElementById('regPass').value;
+  const password2=document.getElementById('regPass2').value;
+  if(!firstName||!lastName||!username||!email||!password||!password2){ authErr('regError','Please fill all required (*) fields.'); return; }
+  if(!/^[a-zA-Z0-9_]{3,20}$/.test(username)){ authErr('regError','Username: 3–20 chars, letters/numbers/underscore only.'); return; }
+  if(!/\S+@\S+\.\S+/.test(email)){ authErr('regError','Please enter a valid email.'); return; }
+  if(password.length<6){ authErr('regError','Password must be at least 6 characters.'); return; }
+  if(password!==password2){ authErr('regError','Passwords do not match.'); return; }
+  if(DB.userExists(username,email)){ authErr('regError','Username or email already exists.'); return; }
+  DB.createUser({firstName,lastName,username,email,phone,password});
+  authOk('regSuccess',`✅ Account created! Welcome, ${firstName}! You can now login.`);
+  setTimeout(()=>{ switchAuthTab('login'); document.getElementById('loginUser').value=username; },1600);
+}
+
+
+// ══════════════════════════════════
+// NAV UPDATE
+// ══════════════════════════════════
+function updateNavForUser(){
+  const nr=document.getElementById('navRight');
+  if(!currentUser){ nr.innerHTML=`<button class="login-nav-btn" onclick="openAuth('login')">🔐 Login</button>`; return; }
+  const rc=currentUser.role==='admin'?'#C4622D':'#2e7d32';
+  nr.innerHTML=`
+    ${currentUser.role==='admin'?`<button class="login-nav-btn" style="border-color:var(--brown);color:var(--brown);" onclick="openAdmin()">⚙ Admin Panel</button>`:''}
+    <button class="cart-btn" onclick="openCart()">🛒 Cart <span class="cart-count" id="cartCount">${cart.reduce((s,i)=>s+i.qty,0)}</span></button>
+    <div class="user-pill">
+      <span>${currentUser.firstName}</span>
+      <span class="role-tag" style="background:${rc}">${currentUser.role.toUpperCase()}</span>
+      <button class="logout-btn" onclick="doLogout()">Sign out</button>
+    </div>`;
+}
+function updateCartCount(){ const el=document.getElementById('cartCount'); if(el)el.textContent=cart.reduce((s,i)=>s+i.qty,0); }
+function doLogout(){ currentUser=null; cart=[]; updateNavForUser(); renderProducts(currentFilter); showToast('Logged out. See you! 👋'); }
+
+// ══════════════════════════════════
+// PRODUCTS
+// ══════════════════════════════════
+function renderProducts(filter='all'){
+  const grid=document.getElementById('productsGrid');
+  const list=filter==='all'?products:products.filter(p=>p.cat===filter);
+  if(!list.length){ grid.innerHTML='<p style="color:var(--gray)">No products in this category.</p>'; return; }
+  grid.innerHTML=list.map(p=>`
+    <div class="product-card">
+      ${p.badge?`<div class="product-badge">${p.badge}</div>`:''}
+      <div class="product-img-wrap">
+        ${p.img?`<img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'">`:``}
+        <span ${p.img?'style="display:none"':''}>${p.emoji||'🥿'}</span>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">${p.cat==='men'?'👨 Men':p.cat==='women'?'👩 Women':'👦 Children'}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="size-row">
+          <span class="size-label">Size:</span>
+          ${SIZES.map(s=>`<button class="size-btn ${selectedSizes[p.id]===s?'selected':''}" onclick="selectSize(${p.id},'${s}',this)">${s}</button>`).join('')}
+        </div>
+        <div class="product-footer">
+          <div class="product-price">Rs ${p.price.toLocaleString()} <span>/pair</span></div>
+          ${currentUser
+            ?`<button class="add-cart-btn" onclick="addToCart(${p.id})">+ Add</button>`
+            :`<button class="add-cart-btn locked" onclick="requireLogin()">🔐 Login to Buy</button>`}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function selectSize(id,size,btn){
+  selectedSizes[id]=size;
+  // update only that product's size buttons
+  const card=btn.closest('.product-card');
+  card.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function filterCat(cat,btn){
+  currentFilter=cat;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+// ══════════════════════════════════
+// CART
+// ══════════════════════════════════
+function requireLogin(){
+  pendingCartOpen=false;
+  showToast('Please login to shop! 🔐');
+  openAuth('login');
+}
+
+function addToCart(id){
+  if(!currentUser){ requireLogin(); return; }
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+  const size = selectedSizes[id];
+
+    if(!size){
+    showToast('Please select a size first! 👣');
+    return;
+    }
+  // Find existing with same id+size
+  const key=`${id}_${size}`;
+  const ex=cart.find(x=>x.key===key);
+  if(ex) ex.qty++;
+  else cart.push({key,id,name:p.name,emoji:p.emoji||'🥿',price:p.price,cat:p.cat,desc:p.desc,size,qty:1});
+  updateCartCount();
+  showToast(`${p.emoji||'🥿'} ${p.name} (${size}) added! 🛒`);
+}
+
+function openCart(){
+  if(!currentUser){ pendingCartOpen=true; openAuth('login'); return; }
+  goToStep(1);
+  document.getElementById('cartOverlay').classList.add('show');
+}
+function closeCartOut(e){ if(e.target===document.getElementById('cartOverlay'))closeCart(); }
+function closeCart(){ document.getElementById('cartOverlay').classList.remove('show'); }
+
+function goToStep(n){
+  document.querySelectorAll('.cart-step').forEach(s=>s.classList.remove('show'));
+  document.getElementById('cartStep'+n).classList.add('show');
+  if(n===1) renderCartItems();
+  if(n===3) renderConfirmScreen();
+}
+
+function renderCartItems(){
+  const wrap=document.getElementById('cartItemsWrap');
+  if(!cart.length){
+    wrap.innerHTML=`<div class="empty-cart"><div style="font-size:3rem;margin-bottom:10px;">🛒</div><p>Your cart is empty.<br>Add some slippers to get started!</p></div>`;
+    document.getElementById('placeOrderBtn').style.display='none';
+    return;
+  }
+  document.getElementById('placeOrderBtn').style.display='block';
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  wrap.innerHTML=`
+    <div class="cart-items-list">
+      ${cart.map((item,idx)=>`
+        <div class="cart-item-card">
+          <div class="cart-item-emoji">${item.emoji}</div>
+          <div class="cart-item-info">
+            <div class="cart-item-title">${item.name}</div>
+            <div class="cart-item-meta">Size: <strong>${item.size}</strong> &nbsp;|&nbsp; Rs ${item.price.toLocaleString()} each</div>
+            <div class="cart-qty-row">
+              <button class="qty-btn" onclick="changeQty(${idx},-1)">−</button>
+              <span class="qty-num">${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${idx},1)">+</button>
+              <button class="remove-btn" onclick="removeItem(${idx})">🗑 Remove</button>
+            </div>
+          </div>
+          <div class="cart-item-price-col">Rs ${(item.price*item.qty).toLocaleString()}</div>
+        </div>`).join('')}
+    </div>
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-amount">Rs ${total.toLocaleString()}</span>
+    </div>`;
+}
+
+function changeQty(idx,delta){
+  cart[idx].qty+=delta;
+  if(cart[idx].qty<=0) cart.splice(idx,1);
+  updateCartCount();
+  renderCartItems();
+}
+function removeItem(idx){
+  cart.splice(idx,1);
+  updateCartCount();
+  renderCartItems();
+}
+
+function goToDelivery(){
+  if(!cart.length){ showToast('Cart is empty!'); return; }
+  goToStep(2);
+}
+
+function goToConfirm(){
+  const name=document.getElementById('custName').value.trim();
+  const phone=document.getElementById('custPhone').value.trim();
+  const address=document.getElementById('custAddress').value.trim();
+  const city=document.getElementById('custCity').value.trim();
+  const postal=document.getElementById('custPostal').value.trim();
+  const province=document.getElementById('custProvince').value;
+  const age=document.getElementById('custAge').value.trim();
+  if(!name||!phone||!address||!city||!postal||!province||!age){ showToast('Please fill all required fields!'); return; }
+  goToStep(3);
+}
+
+function renderConfirmScreen(){
+  const name=document.getElementById('custName').value.trim();
+  const phone=document.getElementById('custPhone').value.trim();
+  const address=document.getElementById('custAddress').value.trim();
+  const city=document.getElementById('custCity').value.trim();
+  const postal=document.getElementById('custPostal').value.trim();
+  const province=document.getElementById('custProvince').value;
+  const age=document.getElementById('custAge').value.trim();
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+
+  document.getElementById('confirmOrderSummary').innerHTML=`
+    ${cart.map(i=>`
+      <div class="confirm-item-row">
+        <span>${i.emoji} ${i.name} (${i.size}) × ${i.qty}</span>
+        <span>Rs ${(i.price*i.qty).toLocaleString()}</span>
+      </div>`).join('')}
+    <div class="confirm-total"><span>Total</span><span>Rs ${total.toLocaleString()}</span></div>`;
+
+  document.getElementById('confirmDeliverySummary').innerHTML=`
+    <strong>📦 Delivery To:</strong><br>
+    ${name} &nbsp;|&nbsp; ${phone}<br>
+    ${address}, ${city} ${postal}<br>
+    ${province} &nbsp;|&nbsp; Age: ${age}`;
+}
+
+function sendWhatsApp(){
+  const name=document.getElementById('custName').value.trim();
+  const phone=document.getElementById('custPhone').value.trim();
+  const address=document.getElementById('custAddress').value.trim();
+  const city=document.getElementById('custCity').value.trim();
+  const postal=document.getElementById('custPostal').value.trim();
+  const province=document.getElementById('custProvince').value;
+  const age=document.getElementById('custAge').value.trim();
+  const items=cart.map(i=>`  • ${i.emoji} ${i.name} | Size: ${i.size} | Qty: ${i.qty} — Rs ${(i.price*i.qty).toLocaleString()}`).join('\n');
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const msg=encodeURIComponent(
+`🛍️ *New Slipper Order — Levora Slippers*
+
+━━━━━━━━━━━━━━━━
+📦 *ORDER DETAILS*
+━━━━━━━━━━━━━━━━
+${items}
+
+💰 *Total: Rs ${total.toLocaleString()}*
+
+━━━━━━━━━━━━━━━━
+👤 *CUSTOMER INFO*
+━━━━━━━━━━━━━━━━
+Name     : ${name}
+Phone    : ${phone}
+Age      : ${age}
+Address  : ${address}
+City     : ${city}
+Postal   : ${postal}
+Province : ${province}
+
+Please confirm this order. Thank you! 🙏`);
+  window.open(`https://wa.me/${waNumber.replace(/\D/g,'')}?text=${msg}`,'_blank');
+}
+
+// ══════════════════════════════════
+// ADMIN
+// ══════════════════════════════════
+function openAdmin(){
+  if(!currentUser||currentUser.role!=='admin'){ showToast('Admin access only!'); return; }
+  renderAdminDashboard(); renderAdminList();
+  document.getElementById('waNumberInput').value=waNumber;
+  document.getElementById('adminPanel').classList.add('show');
+}
+function closeAdmin(){ document.getElementById('adminPanel').classList.remove('show'); }
+function switchAdminTab(tab,btn){
+  document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('show'));
+  document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('admin'+tab).classList.add('show'); btn.classList.add('active');
+  if(tab==='Dashboard') renderAdminDashboard();
+  if(tab==='List') renderAdminList();
+  if(tab==='Users') renderUsersTable();
+}
+
+function renderAdminDashboard(){
+  const men=products.filter(p=>p.cat==='men').length;
+  const women=products.filter(p=>p.cat==='women').length;
+  const userCount=DB.getUsers().filter(u=>u.role==='user').length;
+  document.getElementById('adminStats').innerHTML=`
+    <div class="stat-card"><div class="stat-num">${products.length}</div><div class="stat-label">Total Products</div></div>
+    <div class="stat-card"><div class="stat-num">${men+women}</div><div class="stat-label">Adult Slippers</div></div>
+    <div class="stat-card"><div class="stat-num">${userCount}</div><div class="stat-label">Registered Users</div></div>`;
+  document.getElementById('adminDashList').innerHTML=products.slice(-3).reverse().map(p=>`
+    <div class="product-list-item">
+      <div class="p-emoji">${p.emoji||'🥿'}</div>
+      <div class="pli-info"><div class="pli-name">${p.name}</div><div class="pli-meta">${p.cat} • ${p.desc}</div></div>
+      <div class="pli-price">Rs ${p.price.toLocaleString()}</div>
+    </div>`).join('');
+}
+
+function renderAdminList(){
+  const list=document.getElementById('adminProductList');
+  if(!products.length){ list.innerHTML='<p style="color:var(--gray);padding:20px 0">No products yet.</p>'; return; }
+  list.innerHTML=products.map(p=>`
+    <div class="product-list-item">
+      <div class="p-emoji">${p.emoji||'🥿'}</div>
+      <div class="pli-info">
+        <div class="pli-name">${p.name} ${p.badge?`<span style="background:var(--terracotta);color:white;padding:2px 8px;border-radius:50px;font-size:0.68rem;font-weight:700;margin-left:6px;">${p.badge}</span>`:''}</div>
+        <div class="pli-meta">${p.cat} • ${p.desc}</div>
+      </div>
+      <div class="pli-price">Rs ${p.price.toLocaleString()}</div>
+      <div><button class="btn-del" onclick="deleteProduct(${p.id})">🗑 Delete</button></div>
+    </div>`).join('');
+}
+
+function renderUsersTable(){
+  const users=DB.getUsers();
+  document.getElementById('usersTableWrap').innerHTML=users.length
+    ?`<table class="users-table">
+        <thead><tr><th>#</th><th>Name</th><th>Username</th><th>Email</th><th>Phone</th><th>Via</th><th>Role</th><th>Joined</th></tr></thead>
+        <tbody>${users.map((u,i)=>`
+          <tr>
+            <td>${i+1}</td>
+            <td>${u.firstName} ${u.lastName}</td>
+            <td><strong>${u.username}</strong></td>
+            <td>${u.email}</td>
+            <td>${u.phone||'—'}</td>
+            <td>${u.via||'form'}</td>
+            <td><span class="role-pill-t ${u.role}">${u.role}</span></td>
+            <td>${u.createdAt}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>`
+    :'<p style="color:var(--gray)">No users yet.</p>';
+}
+
+function addProduct(){
+  const name=document.getElementById('newName').value.trim();
+  const cat=document.getElementById('newCat').value;
+  const price=parseInt(document.getElementById('newPrice').value);
+  const badge=document.getElementById('newBadge').value.trim();
+  const desc=document.getElementById('newDesc').value.trim();
+  const emoji=document.getElementById('newEmoji').value.trim()||'🥿';
+  const img=document.getElementById('newImg').value.trim();
+  if(!name||!price){ showToast('Name and price are required!'); return; }
+  products.push({id:nextId++,name,cat,price,desc,emoji,badge,img});
+  DB.saveProducts(products);
+  renderProducts(currentFilter); renderAdminList(); renderAdminDashboard();
+  showToast(`"${name}" added! ✓`);
+  ['newName','newPrice','newBadge','newDesc','newEmoji','newImg'].forEach(id=>document.getElementById(id).value='');
+}
+
+function deleteProduct(id){
+  if(!confirm('Delete this product?'))return;
+  products=products.filter(p=>p.id!==id);
+  cart=cart.filter(c=>c.id!==id);
+  DB.saveProducts(products); updateCartCount();
+  renderProducts(currentFilter); renderAdminList(); renderAdminDashboard();
+  showToast('Product deleted.');
+}
+
+function saveContactMessage(){
+
+  const name = document.querySelector('input[placeholder="Kamal Perera"]').value;
+  const phone = document.querySelector('input[placeholder="07* *** ***8"]').value;
+  const email = document.querySelector('input[type="email"]').value;
+  const subject = document.querySelector('input[placeholder="Order inquiry / Feedback"]').value;
+  const message = document.querySelector('textarea').value;
+
+  const messages = JSON.parse(localStorage.getItem('levora_messages') || '[]');
+
+  messages.push({
+    name,
+    phone,
+    email,
+    subject,
+    message,
+    createdAt: new Date().toLocaleString()
+  });
+
+  localStorage.setItem('levora_messages', JSON.stringify(messages));
+
+  showToast('Message saved successfully! 📩');
+}
+
+function saveWaNumber(){
+  const val=document.getElementById('waNumberInput').value.trim();
+  if(!val){ showToast('Please enter a number!'); return; }
+  waNumber=val; DB.saveWA(waNumber);
+  showToast('WhatsApp number saved! ✓');
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+renderProducts('all');
+</script>
+</body>
+</html>
